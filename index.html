@@ -1129,6 +1129,33 @@
             .portrait-caption p { color: var(--background); }
             .portrait-caption small, .portrait-cross { color: var(--mustard); }
         }
+
+        .certifications { padding-top: clamp(48px, 6vw, 80px); }
+        .certifications h2 {
+            margin: 0 0 24px;
+            font-size: clamp(34px, 4.5vw, 54px);
+            font-weight: 500;
+            line-height: 1.1;
+            letter-spacing: -0.055em;
+        }
+        .certificate-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+            padding: clamp(20px, 3vw, 32px);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--pacific);
+            border-radius: 18px;
+            background: var(--surface);
+        }
+        .certificate-card h3 {
+            margin: 0 0 6px;
+            font-size: clamp(20px, 2.3vw, 28px);
+            line-height: 1.25;
+        }
+        .certificate-card p { margin: 0; color: var(--muted); }
     </style>
 </head>
 
@@ -1158,6 +1185,7 @@
 
                 <div class="nav-links" id="main-navigation">
                     <a href="#about">About</a>
+                    <a href="#certifications">Certifications</a>
                     <a href="#projects">Projects</a>
                     <a href="#experience">Experience</a>
                     <a href="#contact">Contact</a>
@@ -1257,6 +1285,19 @@
         </div>
 
         <!-- PROJECTS -->
+        <section class="container certifications" id="certifications"
+                 aria-labelledby="certifications-title">
+            <h2 id="certifications-title">Certifications</h2>
+            <div class="certificate-card">
+                <div>
+                    <h3>SOLIDWORKS Design Associate (CSWA)</h3>
+                    <p>Dassault Systèmes · <time datetime="2026-11-21">November 21, 2026</time></p>
+                </div>
+                <a class="button button-primary"
+                   href="CSWA_mpowell6255@floridapoly.edu.pdf">View certificate (PDF)</a>
+            </div>
+        </section>
+
         <section class="container projects" id="projects"
                  aria-labelledby="projects-title">
             <div class="section-top">
