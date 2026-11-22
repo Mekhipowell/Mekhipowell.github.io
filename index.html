@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#242423">
+    <meta name="theme-color" content="#F4F4F8">
     <meta name="description"
           content="Engineering portfolio of Mekhi Powell, featuring mechanical design, FEA, manufacturing, and prototyping projects.">
 
@@ -1080,54 +1080,55 @@
                 transform: none;
             }
         }
-        /* White background and cobalt-blue accents */
-:root {
-    color-scheme: light;
-    --background: #ffffff;
-    --surface: #f3f7fc;
-    --cream: #172335;
-    --sage: #475569;
-    --muted: var(--sage);
-    --accent: #1d4ed8;
-    --yellow: var(--accent);
-    --border: #cbd5e1;
-}
 
-.button-primary:hover {
-    background: #173da9;
-}
+        :root {
+            color-scheme: light;
+            --background: #F4F4F8;
+            --surface: #E6E6EA;
+            --tomato: #FE4A49;
+            --mustard: #FED766;
+            --pacific: #009FB7;
+            --cream: #17252B;
+            --sage: #44545C;
+            --muted: var(--sage);
+            --accent: #006579;
+            --yellow: var(--accent);
+            --border: #C4CBD0;
+        }
 
-/* Keep the space around CAD images light */
-.project-image,
-.project-image img.nastran-image,
-.project-image.fpv-fit img {
-    background: var(--surface);
-}
+        .logo-mark {
+            background: var(--pacific);
+            color: var(--cream);
+        }
 
-.project-number {
-    border-color: var(--border);
-}
+        .button-primary, .orbit-badge, .project-number {
+            background: var(--mustard);
+            color: var(--cream);
+        }
 
-/* Match the small decorative accents to the new blue */
-.eyebrow::before {
-    box-shadow: 0 0 0 5px rgb(29 78 216 / 10%);
-}
+        .button-primary:hover {
+            background: var(--cream);
+            color: var(--mustard);
+        }
 
-.resume-panel::after {
-    color: rgb(29 78 216 / 6%);
-}
+        .eyebrow::before {
+            background: var(--tomato);
+            box-shadow: 0 0 0 5px rgb(254 74 73 / 12%);
+        }
 
-/* On desktop, the caption sits directly over the portrait */
-@media (width > 700px) {
-    .portrait-caption p {
-        color: #ffffff;
-    }
+        .contact-panel { border-top-color: var(--pacific); }
+        .resume-panel::after { color: rgb(0 159 183 / 10%); }
 
-    .portrait-caption small,
-    .portrait-cross {
-        color: #bfdbfe;
-    }
-}
+        .project-image,
+        .project-image img.nastran-image,
+        .project-image.fpv-fit img {
+            background: var(--surface);
+        }
+
+        @media (min-width: 701px) {
+            .portrait-caption p { color: var(--background); }
+            .portrait-caption small, .portrait-cross { color: var(--mustard); }
+        }
     </style>
 </head>
 
