@@ -1080,6 +1080,54 @@
                 transform: none;
             }
         }
+        /* White background and cobalt-blue accents */
+:root {
+    color-scheme: light;
+    --background: #ffffff;
+    --surface: #f3f7fc;
+    --cream: #172335;
+    --sage: #475569;
+    --muted: var(--sage);
+    --accent: #1d4ed8;
+    --yellow: var(--accent);
+    --border: #cbd5e1;
+}
+
+.button-primary:hover {
+    background: #173da9;
+}
+
+/* Keep the space around CAD images light */
+.project-image,
+.project-image img.nastran-image,
+.project-image.fpv-fit img {
+    background: var(--surface);
+}
+
+.project-number {
+    border-color: var(--border);
+}
+
+/* Match the small decorative accents to the new blue */
+.eyebrow::before {
+    box-shadow: 0 0 0 5px rgb(29 78 216 / 10%);
+}
+
+.resume-panel::after {
+    color: rgb(29 78 216 / 6%);
+}
+
+/* On desktop, the caption sits directly over the portrait */
+@media (width > 700px) {
+    .portrait-caption p {
+        color: #ffffff;
+    }
+
+    .portrait-caption small,
+    .portrait-cross {
+        color: #bfdbfe;
+    }
+}
     </style>
 </head>
 
