@@ -573,9 +573,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
 
         const projects = {
 
-            /* PROJECT 01 */
+            /* PROJECT 03 */
             charpy: {
-                number: "01",
+                number: "03",
                 title: "Charpy Impact Tester",
                 subtitle: "Mechanical Design / SolidWorks / Prototyping",
                 date: "February – May 2026",
@@ -597,9 +597,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "Completed a functional mechanical proof of concept capable of fracturing specimens. Initial testing revealed that the hammer’s motion caused the tester to rock, so we added a 3/8-inch plywood base to improve stability. Further testing raised concerns about the accuracy of the measured impact energy, particularly potential energy losses through structural movement and compliance, along with clearance around the shaft. The carbon-steel shaft also began to bow after repeated testing. Future iterations would use a stiffer frame, tighter control of shaft-support fits, and a larger-diameter shaft evaluated for the expected loading. These changes would be followed by calibration and validation of the energy measurements. The project reinforced the importance of using physical testing to identify design weaknesses and distinguish successful mechanical operation from reliable measurement."
             },
 
-            /* PROJECT 02 */
+            /* PROJECT 04 */
             nastran: {
-                number: "02",
+                number: "04",
                 title: "Aircraft Wing Spar Analysis",
                 subtitle: "Finite Element Analysis / Simcenter NASTRAN",
                 date: "Spring 2026",
@@ -621,9 +621,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "The predicted peak compressive beam stress was approximately 3,616 psi, compared with a theoretical value of 3,600 psi—a difference of 0.44%. The five listed support-reaction comparisons agreed within approximately 0.06%. Agreement varied across individual members, with some force comparisons showing substantially larger differences. These results highlight the importance of checking local member behavior alongside overall reactions and peak stress when evaluating a finite element model.",
             },
 
-            /* PROJECT 03 */
+            /* PROJECT 01 */
             manatee: {
-                number: "03",
+                number: "01",
                 title: "Manatee Tag Release & Recovery",
                 subtitle: "Senior Capstone / Mechanical Design",
                 date: "2026 – 2027",
@@ -645,9 +645,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "This project is in development. The engineering challenge centers on creating a reliable, compact, low-cost mechanism suitable for field conditions while balancing release functionality, animal safety, and tag recovery."
             },
 
-            /* PROJECT 04 */
+            /* PROJECT 05 */
             aero: {
-                number: "04",
+                number: "05",
                 title: "Aerodynamic Drag Testing",
                 subtitle: "Experimental Testing / Instrumentation",
                 date: "November 2025",
@@ -671,9 +671,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "The experiment provided practical experience with instrumentation, data acquisition, and aerodynamic force measurement. Substantial differences from reference values highlighted limitations involving beam alignment, fluctuating bridge output, Pitot-tube positioning, and support-drag correction. The team proposed testing the bare support beam separately at matching airflow speeds to obtain an experimental baseline for the drag correction."
             },
 
-            /* PROJECT 05 */
+            /* PROJECT 06 */
             drone: {
-                number: "05",
+                number: "06",
                 title: "FPV Drone Frame Optimization",
                 subtitle: "SolidWorks / FEA / Structural Optimization",
                 date: "October 2025",
@@ -696,9 +696,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "The revised design reduced maximum simulated strain (ESTRN) from 3.80 × 10⁻³ to 8.50 × 10⁻⁴—a 77.6% reduction—while lowering modeled mass from 102.21 g to 96.02 g, a 6.1% decrease. These results demonstrate how targeted geometry changes can reduce peak strain while using less material. The project strengthened my ability to use simulation results to guide design decisions and evaluate structural performance against weight objectives. Results reflect the modeled static loading conditions rather than physical flight testing."
             },
 
-            /* PROJECT 06 */
+            /* PROJECT 07 */
             panel: {
-                number: "06",
+                number: "07",
                 title: "Robotics Operator Control Panel",
                 subtitle: "Onshape / Mechanical Design / Fabrication",
                 date: "January 2023",
@@ -721,9 +721,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "Produced a functional control panel intended to improve operator ergonomics, equipment organization, and ease of setup during robotics competitions."
             },
 
-            /* PROJECT 07 */
+            /* PROJECT 08 */
             frc: {
-                number: "07",
+                number: "08",
                 title: "FIRST Robotics Competition — Lucy",
                 subtitle: "Manufacturing / Machining / Mechanical Integration",
                 date: "January – April 2023",
@@ -746,9 +746,9 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                     "Contributed to the manufacturing and mechanical integration of Team 321’s competition robot. During the season, hard impacts sometimes caused the robot to tip, particularly with the arm extended, revealing a limitation in its stability. In a future design, I would evaluate faster arm retraction to reduce exposure during anticipated contact and opportunities to reduce mass in elevated components through selective pocketing or lightening holes, while maintaining adequate strength and stiffness. These changes would aim to lower the center of gravity and improve stability, with testing needed to verify their effectiveness. The experience strengthened my machining and assembly skills while showing how component placement and mass distribution affect performance under competition conditions."
             },
             
-            /* PROJECT 08 */
+            /* PROJECT 02 */
             motogp: {
-                number: "08",
+                number: "02",
                 title: "MotoGP Brake Rotor Analysis",
                 subtitle: "Heat Transfer / MATLAB / Vehicle Dynamics",
                 date: "December 2026",
@@ -1081,7 +1081,7 @@ if (project && reports.length > 0) {
     gallerySection.hidden = false;
 }
 
-        // Project 08. Reproduce the MATLAB Turn 12 model locally with no chart library.
+        // Project 02. Reproduce the MATLAB Turn 12 model locally with no chart library.
         function showBrakingModel() {
             const section = document.getElementById("braking-model");
             section.hidden = false;
