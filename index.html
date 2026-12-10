@@ -573,19 +573,19 @@
             color: var(--background);
         }
 
-        .project:last-child { grid-column: 1 / -1; }
+        .project:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-        .project:last-child .project-link {
+        .project:last-child:nth-child(odd) .project-link {
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: center;
         }
 
-        .project:last-child .project-copy {
+        .project:last-child:nth-child(odd) .project-copy {
             padding: clamp(24px, 4vw, 48px);
         }
 
-        .project:last-child h3 {
+        .project:last-child:nth-child(odd) h3 {
             font-size: clamp(25px, 3vw, 38px);
         }
 
@@ -1018,17 +1018,17 @@
                 gap: 24px;
             }
 
-            .project:last-child { grid-column: auto; }
-            .project:last-child .project-link { display: flex; }
+            .project:last-child:nth-child(odd) { grid-column: auto; }
+            .project:last-child:nth-child(odd) .project-link { display: flex; }
 
             .project-copy,
-            .project:last-child .project-copy {
+            .project:last-child:nth-child(odd) .project-copy {
                 width: 100%;
                 padding: 22px;
             }
 
             .project h3,
-            .project:last-child h3 {
+            .project:last-child:nth-child(odd) h3 {
                 font-size: 23px;
             }
 
@@ -1307,7 +1307,7 @@
                 </div>
                 <span class="section-meta">
                     Engineering Portfolio<br>
-                    07 Selected Projects
+                    08 Selected Projects
                 </span>
             </div>
 
@@ -1442,6 +1442,34 @@
                         <div class="project-copy">
                             <h3>FIRST Robotics Competition — Lucy</h3>
                             <p>Manufacturing / Machining / Mechanical Integration</p>
+                            <span class="project-arrow" aria-hidden="true">&#8599;&#65038;</span>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="project" id="motogp-card">
+                    <a href="project.html?id=motogp" class="project-link">
+                        <div class="project-image">
+                            <svg viewBox="0 0 600 450" aria-hidden="true" style="width:100%;height:100%;display:block">
+                                <rect width="600" height="450" fill="#132f39"/>
+                                <g font-family="monospace" font-size="19" fill="#e8f4f6">
+                                    <text x="540" y="60" text-anchor="end" letter-spacing="2">ROTOR TEMPERATURE</text>
+                                    <path d="M60 124H540M60 201H540M60 277H540M60 354H540" stroke="#385662"/>
+                                    <polyline fill="none" stroke="#FED766" stroke-width="5" points="60.0,354.0 69.6,344.3 79.2,334.8 88.8,325.6 98.4,316.6 108.0,307.8 117.6,299.3 127.2,291.0 136.8,282.9 146.4,275.0 156.0,267.3 165.6,259.8 175.2,252.6 184.8,245.6 194.4,238.8 204.0,232.2 213.6,225.8 223.2,219.6 232.8,213.6 242.4,207.8 252.0,202.3 261.6,196.9 271.2,191.7 280.8,186.8 290.4,182.0 300.0,177.4 309.6,173.0 319.2,168.8 328.8,164.9 338.4,161.1 348.0,157.5 357.6,154.0 367.2,150.8 376.8,147.8 386.4,145.0 396.0,142.3 405.6,139.8 415.2,137.6 424.8,135.5 434.4,133.6 444.0,131.9 453.6,130.3 463.2,129.0 472.8,127.8 482.4,126.9 492.0,126.1 501.6,125.4 511.2,125.0 520.8,124.8 530.4,124.7 540.0,124.8"/>
+                                    <circle cx="540" cy="125" r="7" fill="#FED766"/>
+                                    <text x="540" y="106" text-anchor="end" fill="#FED766">90.51 °C</text>
+                                    <text x="60" y="330">26.85 °C</text>
+                                    <text x="60" y="394">0 s</text>
+                                    <text x="540" y="394" text-anchor="end">7.98 s</text>
+                                </g>
+                            </svg>
+                            <img src="motoGP%20Bike.jpg" alt="MotoGP motorcycle" loading="lazy"
+                                 decoding="async" style="position:absolute;inset:0" onerror="this.hidden=true">
+                            <span class="project-number" aria-hidden="true">08</span>
+                        </div>
+                        <div class="project-copy">
+                            <h3>MotoGP Brake Rotor Analysis</h3>
+                            <p>Heat Transfer / MATLAB / Vehicle Dynamics</p>
                             <span class="project-arrow" aria-hidden="true">&#8599;&#65038;</span>
                         </div>
                     </a>

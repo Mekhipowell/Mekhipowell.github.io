@@ -34,7 +34,7 @@ body {
 }
 [hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--background); }
-.container { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+.container { width: min(1180px, calc(100% - 64px)); margin-left: auto; margin-right: auto; }
 h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 500; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
@@ -295,6 +295,22 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
     background: var(--text);
     color: var(--mustard);
 }
+
+/* MotoGP case study */
+#braking-model { color:var(--text); }
+#braking-model figure {margin:0; background:white; border:1px solid var(--border); border-radius:16px; padding:clamp(14px,3vw,26px);}
+#braking-model .readings {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+#braking-model dt {font-size:13px;line-height:1.3;color:var(--muted)}
+#braking-model dt::before {content:"";display:inline-block;vertical-align:middle;width:16px;border-top:3px solid var(--accent);margin-right:7px}
+#braking-model .dry dt::before{border-top:3px dashed #bb481d}
+#braking-model dd {margin:6px 0 0;font:500 clamp(20px,4.8vw,34px)/1.2 'Space Grotesk',Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#braking-model svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#braking-model label{display:flex;justify-content:space-between;gap:8px;font-size:14px;align-items:center}
+#braking-model output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+#braking-model input{display:block;accent-color:var(--accent);width:100%;margin:0;height:34px;cursor:pointer}
+#braking-model figcaption{font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);margin-top:8px;padding-top:14px}
+@media(max-width:480px){#braking-model dt{font-size:12px;min-height:2.6em} #braking-model dt::before{display:block;margin-bottom:6px}}
+
 </style>
 </head>
 
@@ -365,6 +381,20 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
                 <section>
                     <h2>Design &amp; Development</h2>
                     <ul id="project-highlights"></ul>
+                </section>
+
+                <section id="braking-model" hidden>
+                    <h2>Rotor temperature during braking</h2>
+                    <figure>
+                        <dl class="readings">
+                            <div><dt>With convection</dt><dd id="cooled"></dd></div>
+                            <div class="dry"><dt>Without convection</dt><dd id="uncooled"></dd></div>
+                        </dl>
+                        <svg id="rotor-plot" role="img" aria-label="Average rotor temperature versus time. Both curves start at 26.85 degrees Celsius. The cooled rotor peaks at 90.54 degrees and ends at 90.51, about 2 degrees below the uncooled rotor."></svg>
+                        <label for="braking-time">Time since braking began <output id="time-readout" for="braking-time"></output></label>
+                        <input type="range" min="0" max="1000" value="1000" id="braking-time" aria-describedby="braking-note">
+                        <figcaption id="braking-note">Drag the slider to compare the two simulations. This model starts with cold rotors at 26.85 °C and assumes a constant convection coefficient. The curves show average rotor temperatures, so local hot spots are outside the model.</figcaption>
+                    </figure>
                 </section>
 
                 <section>
@@ -582,6 +612,26 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
 
                 results:
                     "Contributed to the manufacturing and mechanical integration of Team 321’s competition robot. During the season, hard impacts sometimes caused the robot to tip, particularly with the arm extended, revealing a limitation in its stability. In a future design, I would evaluate faster arm retraction to reduce exposure during anticipated contact and opportunities to reduce mass in elevated components through selective pocketing or lightening holes, while maintaining adequate strength and stiffness. These changes would aim to lower the center of gravity and improve stability, with testing needed to verify their effectiveness. The experience strengthened my machining and assembly skills while showing how component placement and mass distribution affect performance under competition conditions."
+            },
+            
+            /* PROJECT 08 */
+            motogp: {
+                number: "08",
+                title: "MotoGP Brake Rotor Analysis",
+                subtitle: "Heat Transfer / MATLAB / Vehicle Dynamics",
+                date: "Fall 2026",
+                focus: "Transient heat transfer, MATLAB, ode45, energy conservation",
+                image: "motoGP%20Bike.jpg",
+                imageClass: "motogp",
+                overview:
+                    "How much of the heat generated during a single stop escapes into the air? For our heat transfer course at Florida Polytechnic University, my team modeled a MotoGP motorcycle braking from 45 m/s (162 km/h) to rest. I developed and checked the equations and implemented the thermal model in MATLAB.",
+                highlights: [
+                    "I calculated how braking force and aerodynamic drag slowed the motorcycle, then used the changing speed to find the rate of frictional heating.",
+                    "I split the heat input equally between two carbon-carbon front rotors and used MATLAB’s ode45 solver to track each rotor’s average temperature over time.",
+                    "I integrated the convective heat loss over time and checked that the heat lost to air plus the energy stored in the rotor matched the total heat input."
+                ],
+                results:
+                    "The model predicted a 7.98-second stop. Each rotor absorbed 110.30 kJ and released only 3.36 kJ to the air during braking, or 3.05% of the input. The average rotor temperature peaked at 90.54 °C. Convection lowered the final average temperature by about 2 °C. The next step would be to model repeated stops and cooling between corners."
             }
 
         };
@@ -709,7 +759,7 @@ const galleries = {
         */
 
         const params = new URLSearchParams(window.location.search);
-        const projectId = params.get("id");
+        const projectId = params.get("id") ?? "motogp";
         const project = projects[projectId];
 
         if (project) {
@@ -738,6 +788,12 @@ const galleries = {
                 project.results;
 
             const image = document.getElementById("project-image");
+            if (projectId === "motogp") {
+                image.addEventListener("error", () => image.closest(".project-hero").hidden = true);
+                document.querySelector("#project-highlights").previousElementSibling.textContent = "My MATLAB model";
+                document.querySelector(".back-link").href = "index.html#motogp-card";
+                showBrakingModel();
+            }
             image.src = project.image;
             image.alt = project.title;
             image.className = project.imageClass;
@@ -890,6 +946,73 @@ if (project && reports.length > 0) {
 
     gallerySection.hidden = false;
 }
+
+        // Reproduce the report's lumped heat balance in the browser.
+        function showBrakingModel() {
+            const section = document.getElementById("braking-model");
+            section.hidden = false;
+            const el = id => section.querySelector("#" + id);
+            const svg = el("rotor-plot");
+            const slider = el("braking-time");
+            const mass = 243.5, force = 1274.77, drag = 0.153615, initialSpeed = 45;
+            const capacity = 1.2 * 1400, hA = 81.82 * 0.11875, ambient = 26.85;
+            const phase = Math.atan(initialSpeed * Math.sqrt(drag / force));
+            const duration = mass * phase / Math.sqrt(force * drag);
+            const n = Number(slider.max), dt = duration / n;
+            const cool = [ambient], dry = [ambient];
+            // Integrate with midpoint heat input over each subinterval.
+            for (let i=0; i<n; i++) {
+                const v = Math.sqrt(force / drag) * Math.tan(phase * (1 - (i + 0.5)/n));
+                const power = force * v / 2;
+                dry.push(dry[i] + power * dt / capacity);
+                cool.push(cool[i] + (power / hA - (cool[i] - ambient)) * -Math.expm1(-hA*dt/capacity));
+            }
+            let x, y, left, right, height;
+            const fmt = t => t.toFixed(2) + " °C";
+            function read() {
+                const i = slider.valueAsNumber;
+                const time = (duration * i/n).toFixed(2) + " s";
+                el("time-readout").textContent = time;
+                el("cooled").textContent = fmt(cool[i]);
+                el("uncooled").textContent = fmt(dry[i]);
+                slider.setAttribute("aria-valuetext", time + ", " + fmt(cool[i]) + " with convection, " + fmt(dry[i]) + " without");
+                el("track").setAttribute("transform","translate("+x(i)+" 0)");
+                el("dot-cool").setAttribute("cy",y(cool[i]));
+                el("dot-dry").setAttribute("cy",y(dry[i]));
+            }
+            function draw() {
+                const width = Math.max(238, Math.round(svg.getBoundingClientRect().width));
+                height = Math.min(312,Math.max(218,width*.47));
+                svg.setAttribute("viewBox","0 0 "+width+" "+height);
+                left=36; right=width-20;
+                x = i => left + i/n*(right-left);
+                y = t => 16+(100-t)/80*(height-55);
+                const grid = [20,40,60,80,100].map(t =>
+                    '<path stroke="#dce3e5" d="M'+left+' '+y(t)+'H'+right+'"/><text x="27" y="'+(y(t)+4)+'" text-anchor="end">'+t+'</text>').join("");
+                const ticks = [0,2,4,6].map(t =>
+                    '<text x="'+x(t*n/duration)+'" y="'+(height-16)+'">'+t+' s</text>').join("");
+                const path = series => series.map((t,i) => i%5 ? "" : (i===0?"M":"L")+x(i).toFixed(2)+" "+y(t).toFixed(2)).join("");
+                svg.innerHTML = '<g font-family="Arial,sans-serif" font-size="12" fill="#44545c" text-anchor="middle">'+grid+ticks+
+                    '<text x="'+right+'" y="'+(height-16)+'">7.98 s</text></g>'+
+                    '<path d="'+path(cool)+'" fill="none" stroke="#006579" stroke-width="3"/>'+
+                    '<path d="'+path(dry)+'" fill="none" stroke="#bb481d" stroke-width="2" stroke-dasharray="6 5"/>'+
+                    '<g id="track"><path d="M0 12V'+y(20)+'" stroke="#44545c" stroke-dasharray="3 4"/>'+
+                    '<circle id="dot-dry" r="5" stroke="white" fill="#bb481d"/><circle id="dot-cool" r="5" stroke="white" fill="#006579"/></g>';
+                read();
+            }
+            function point(e) {
+                const r = svg.getBoundingClientRect();
+                slider.value = Math.round((e.clientX-r.left-left)/(right-left)*n);
+                read();
+            }
+            slider.addEventListener("input",read);
+            svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId); point(e)});
+            svg.addEventListener("pointermove",e=>{if(svg.hasPointerCapture(e.pointerId))point(e)});
+            draw();
+            if (window.ResizeObserver) new ResizeObserver(draw).observe(svg);
+            else window.addEventListener("resize",draw);
+        }
+
     </script>
 
 </body>
