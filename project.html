@@ -418,6 +418,115 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
     #braking-model .controls { font-size: 11.5px; }
 }
 
+
+/* Project 01 — slide viewer */
+#capstone-deck { padding-top: 8px; }
+.capstone-viewer {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(23, 37, 43, .07);
+}
+.capstone-toolbar,
+.capstone-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+}
+.capstone-toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.capstone-counter {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.capstone-toolbar .capstone-open {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.capstone-stage {
+    width: 100%;
+    min-height: 180px;
+    padding: 12px;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: var(--muted);
+    font: inherit;
+    touch-action: manipulation;
+}
+.capstone-stage:not(:disabled) { cursor: zoom-in; }
+.capstone-dialog .capstone-stage:not(:disabled) { cursor: zoom-out; }
+.capstone-stage canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.capstone-message { padding: 22px 12px; font-size: 14px; text-align: center; }
+.capstone-navigation {
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+.capstone-navigation button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--text);
+    font: 600 13px/1.4 'DM Sans', Arial, sans-serif;
+    cursor: pointer;
+}
+.capstone-navigation button:not(:disabled):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.capstone-navigation button:disabled { opacity: .4; cursor: default; }
+.capstone-viewer button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+}
+.capstone-navigation .capstone-expand {
+    margin-left: auto;
+    margin-right: auto;
+    border-color: transparent;
+    background: transparent;
+    color: var(--accent);
+}
+.capstone-dialog {
+    width: min(1360px, calc(100% - 24px));
+    max-width: none;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: auto;
+    background: transparent;
+}
+.capstone-dialog::backdrop { background: rgba(13, 27, 34, .84); }
+.capstone-dialog .capstone-viewer { box-shadow: none; }
+@media (max-width: 560px) {
+    .capstone-toolbar, .capstone-navigation { padding: 10px; gap: 6px; }
+    .capstone-navigation button { padding: 8px 10px; font-size: 12px; }
+    .capstone-stage { padding: 5px; min-height: 140px; }
+    .capstone-dialog { width: calc(100% - 12px); }
+}
+@media (max-width: 340px) {
+    .capstone-navigation button { padding: 8px 7px; font-size: 11px; }
+}
+
 </style>
 </head>
 
@@ -536,6 +645,32 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--border); color: var(-
 
             </div>
         </div>
+
+<!-- INTERACTIVE CAPSTONE PRESENTATION — visible only for id=manatee -->
+<section class="container gallery-section" id="capstone-deck" hidden>
+    <h2>Concept Development</h2>
+    <div id="capstone-viewer-home">
+        <div class="capstone-viewer" id="capstone-viewer"
+             role="region" aria-label="Capstone design presentation" tabindex="0">
+            <div class="capstone-toolbar">
+                <span class="capstone-counter" id="capstone-counter" aria-live="polite">Loading presentation…</span>
+                <a class="capstone-open" id="capstone-open" href="Manatee%2011_30%20Powerpoint%20web.pdf"
+                   target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+            </div>
+            <button class="capstone-stage" id="capstone-stage"
+                    type="button" aria-label="Enlarge the current slide" disabled>
+                <canvas id="capstone-canvas" role="img" aria-label="Capstone design slide" hidden></canvas>
+                <span class="capstone-message" id="capstone-message" aria-live="polite">Loading design slides…</span>
+            </button>
+            <div class="capstone-navigation">
+                <button type="button" id="capstone-prev" aria-label="Previous slide" disabled>← Previous</button>
+                <button class="capstone-expand" type="button" id="capstone-expand" disabled>Enlarge slide</button>
+                <button type="button" id="capstone-next" aria-label="Next slide" disabled>Next →</button>
+            </div>
+        </div>
+    </div>
+    <dialog class="capstone-dialog" id="capstone-dialog" aria-label="Enlarged design presentation"></dialog>
+</section>
 
 <!-- ADDITIONAL PROJECT PHOTOS -->
 <section class="container gallery-section"
@@ -1080,6 +1215,162 @@ if (project && reports.length > 0) {
 
     gallerySection.hidden = false;
 }
+
+
+        // Render the uploaded capstone PDF as an interactive, responsive slide deck.
+        // Upload the PDF beside project.html with this exact filename.
+        if (project && projectId === "manatee") showCapstoneDeck();
+
+        async function showCapstoneDeck() {
+            const section = document.getElementById("capstone-deck");
+            section.hidden = false;
+
+            const get = name => document.getElementById("capstone-" + name);
+            const viewer = get("viewer"), home = get("viewer-home"), dialog = get("dialog");
+            const stage = get("stage"), canvas = get("canvas"), message = get("message");
+            const previous = get("prev"), next = get("next"), expand = get("expand");
+            const counter = get("counter"), openPDF = get("open");
+            const pdfURL = new URL("Manatee%2011_30%20Powerpoint%20web.pdf", window.location.href);
+            const cdn = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/";
+            let pdf, current = 1, renderToken = 0, renderTask = null, resizeTimer, oldFocus;
+
+            function updateControls() {
+                previous.disabled = !pdf || current <= 1;
+                next.disabled = !pdf || current >= pdf.numPages;
+                expand.disabled = !pdf;
+                stage.disabled = !pdf;
+                if (pdf) {
+                    counter.textContent = "Slide " + current + " of " + pdf.numPages;
+                    openPDF.href = pdfURL.href + "#page=" + current;
+                }
+            }
+
+            async function renderPage() {
+                if (!pdf) return;
+                updateControls();
+                const token = ++renderToken;
+                const pageNumber = current;
+                if (renderTask) renderTask.cancel();
+                try {
+                    const page = await pdf.getPage(pageNumber);
+                    if (token !== renderToken) return;
+                    const base = page.getViewport({ scale: 1 });
+                    const padding = parseFloat(getComputedStyle(stage).paddingLeft) +
+                        parseFloat(getComputedStyle(stage).paddingRight);
+                    let width = Math.max(160, stage.clientWidth - padding);
+                    if (dialog.open) {
+                        const height = Math.max(140, window.innerHeight - 172);
+                        width = Math.min(width, height * base.width / base.height);
+                    }
+                    const viewport = page.getViewport({ scale: width / base.width });
+                    const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
+                    // Render to a fresh canvas so rapid navigation cannot collide with an older render.
+                    const buffer = document.createElement("canvas");
+                    buffer.width = Math.ceil(viewport.width * ratio);
+                    buffer.height = Math.ceil(viewport.height * ratio);
+                    const task = page.render({
+                        canvasContext: buffer.getContext("2d", { alpha: false }),
+                        viewport,
+                        transform: [ratio, 0, 0, ratio, 0, 0]
+                    });
+                    renderTask = task;
+                    await task.promise;
+                    if (token !== renderToken) return;
+                    canvas.width = buffer.width;
+                    canvas.height = buffer.height;
+                    canvas.style.width = viewport.width + "px";
+                    canvas.style.height = "auto";
+                    canvas.getContext("2d").drawImage(buffer, 0, 0);
+                    canvas.setAttribute("aria-label", "Design slide " + pageNumber + " of " + pdf.numPages);
+                    canvas.hidden = false;
+                    message.hidden = true;
+                    renderTask = null;
+                } catch (error) {
+                    if (token !== renderToken || error?.name === "RenderingCancelledException") return;
+                    canvas.hidden = true;
+                    message.textContent = "This slide could not be displayed. Use Open PDF to view the original presentation.";
+                    message.hidden = false;
+                    renderTask = null;
+                    console.warn("Capstone slide rendering failed:", error);
+                }
+            }
+
+            function go(delta) {
+                if (!pdf) return;
+                const target = Math.min(pdf.numPages, Math.max(1, current + delta));
+                if (target === current) return;
+                current = target;
+                canvas.hidden = true;
+                message.textContent = "Loading slide " + current + "…";
+                message.hidden = false;
+                renderPage();
+            }
+
+            function scheduleRender() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(renderPage, 90);
+            }
+
+            function toggleExpanded() {
+                if (!pdf) return;
+                if (dialog.open) {
+                    dialog.close();
+                    return;
+                }
+                if (typeof dialog.showModal !== "function") {
+                    window.open(openPDF.href, "_blank", "noopener,noreferrer");
+                    return;
+                }
+                oldFocus = document.activeElement;
+                dialog.appendChild(viewer);
+                dialog.showModal();
+                expand.textContent = "Close enlarged view";
+                stage.setAttribute("aria-label", "Close enlarged view");
+                expand.focus();
+                scheduleRender();
+            }
+
+            previous.addEventListener("click", () => go(-1));
+            next.addEventListener("click", () => go(1));
+            expand.addEventListener("click", toggleExpanded);
+            stage.addEventListener("click", toggleExpanded);
+            viewer.addEventListener("keydown", event => {
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                    event.preventDefault();
+                    go(event.key === "ArrowLeft" ? -1 : 1);
+                }
+            });
+            dialog.addEventListener("close", () => {
+                home.appendChild(viewer);
+                expand.textContent = "Enlarge slide";
+                stage.setAttribute("aria-label", "Enlarge the current slide");
+                if (oldFocus && typeof oldFocus.focus === "function") oldFocus.focus();
+                scheduleRender();
+            });
+            window.addEventListener("resize", scheduleRender);
+
+            // PDF.js is lazy-loaded for this project only; all other projects are unchanged.
+            try {
+                const pdfjs = await import(cdn + "legacy/build/pdf.min.mjs");
+                pdfjs.GlobalWorkerOptions.workerSrc = cdn + "legacy/build/pdf.worker.min.mjs";
+                pdf = await pdfjs.getDocument({
+                    url: pdfURL.href,
+                    cMapUrl: cdn + "cmaps/",
+                    cMapPacked: true,
+                    standardFontDataUrl: cdn + "standard_fonts/",
+                    wasmUrl: cdn + "wasm/",
+                    isEvalSupported: false
+                }).promise;
+                await renderPage();
+            } catch (error) {
+                counter.textContent = "Presentation PDF";
+                canvas.hidden = true;
+                message.textContent = "The interactive viewer could not load. Select Open PDF to view the presentation.";
+                message.hidden = false;
+                console.warn("Capstone presentation failed to load:", error);
+            }
+        }
 
         // Project 02. Reproduce the MATLAB Turn 12 model locally with no chart library.
         function showBrakingModel() {
